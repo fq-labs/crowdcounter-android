@@ -1,0 +1,19 @@
+# Models & build artifacts (keep git repo lightweight)
+*.onnx
+*.pt
+dist/
+build/
+app/build/
+.gradle/
+.kotlin/
+
+# Local SDK & signing secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDE & OS files
+.DS_Store
+.idea/
+*.iml

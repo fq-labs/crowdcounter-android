@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_paper">#F7F5F1</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_drawer">#FAF9F6</color>
+    <color name="border_warm">#E3DED5</color>
+    <color name="ink_obsidian">#111311</color>
+    <color name="ink_muted">#65635D</color>
+    <color name="ink_faint">#8C8A82</color>
+    <color name="accent_lime">#B8F24A</color>
+    <color name="accent_coral">#FF6B4A</color>
+    <color name="text_ivory">#F7F5F1</color>
+    <color name="btn_dark_surface">#1C201C</color>
+    <color name="border_dark">#363B35</color>
+</resources>

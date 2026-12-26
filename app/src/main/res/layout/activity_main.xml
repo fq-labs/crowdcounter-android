@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_paper"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <!-- 顶部极简切换栏：[ 拍照 | 实时 ] + [ 设置 ] -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_card_light"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/tabPhoto"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="拍照"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/accent_lime"
+                android:background="@drawable/bg_dark_round" />
+
+            <TextView
+                android:id="@+id/tabLive"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="实时"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_muted" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="设置"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink_obsidian"
+            android:background="@drawable/bg_card_light" />
+    </LinearLayout>
+
+    <!-- 默认折叠的设置抽屉 -->
+    <LinearLayout
+        android:id="@+id/settingsDrawer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_drawer"
+        android:padding="12dp"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone">
+
+        <!-- 计数目标（复用内置 COCO 80 类，0 额外体积） -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="计数目标"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink_obsidian"
+            android:layout_marginBottom="6dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="10dp">
+
+            <LinearLayout
+                android:id="@+id/targetChipsRow"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- 检测模式 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="检测模式"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian" />
+
+            <TextView
+                android:id="@+id/btnModeStd"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp"
+                android:text="标准"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_ivory"
+                android:background="@drawable/bg_dark_round"
+                android:layout_marginEnd="5dp" />
+
+            <TextView
+                android:id="@+id/btnModeSlice"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp"
+                android:text="2×2 高密"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_muted"
+                android:background="@drawable/bg_card_light"
+                android:layout_marginEnd="5dp" />
+
+            <TextView
+                android:id="@+id/btnModeUltra"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp"
+                android:text="4×4 超密"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_muted"
+                android:background="@drawable/bg_card_light" />
+        </LinearLayout>
+
+        <!-- 标记样式 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="标记样式"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian" />
+
+            <TextView
+                android:id="@+id/btnStyleDot"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="序号圆点"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_ivory"
+                android:background="@drawable/bg_dark_round"
+                android:layout_marginEnd="6dp" />
+
+            <TextView
+                android:id="@+id/btnStyleBox"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="角标细框"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_muted"
+                android:background="@drawable/bg_card_light" />
+        </LinearLayout>
+
+        <!-- 置信度滑块 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="灵敏度"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian" />
+
+            <SeekBar
+                android:id="@+id/seekConf"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="55"
+                android:progress="15"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvConfValue"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:text="0.25"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:textColor="@color/ink_obsidian" />
+        </LinearLayout>
+
+        <!-- 头部模糊 + 还原 AI -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchBlur"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="导出时模糊头部"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian" />
+
+            <TextView
+                android:id="@+id/btnResetAi"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="还原 AI"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian"
+                android:background="@drawable/bg_card_light" />
+        </LinearLayout>
+
+        <!-- 地点备注 -->
+        <EditText
+            android:id="@+id/etPlace"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_card_light"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:hint="导出账单卡地点备注（可选）"
+            android:textSize="13sp"
+            android:textColor="@color/ink_obsidian"
+            android:textColorHint="@color/ink_faint"
+            android:singleLine="true"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0 联网权限 · 拍照 YOLO11s-INT8 / 实时 YOLO11n · 纯本地离线"
+            android:textSize="11.5sp"
+            android:textColor="@color/ink_faint" />
+    </LinearLayout>
+
+    <!-- ========== 拍照 / 选图模式 ========== -->
+    <LinearLayout
+        android:id="@+id/photoPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/btnTakePhoto"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.4"
+                android:gravity="center"
+                android:text="拍照数人"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/accent_lime"
+                android:background="@drawable/bg_dark_round"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/btnPickPhoto"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="相册选图"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian"
+                android:background="@drawable/bg_card_light" />
+        </LinearLayout>
+
+        <!-- 单行深黑结果条 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_dark_round"
+            android:paddingStart="14dp"
+            android:paddingEnd="10dp"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvTotalCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:textColor="@color/accent_lime" />
+
+            <TextView
+                android:id="@+id/tvTotalUnit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 人"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_ivory"
+                android:layout_marginEnd="10dp" />
+
+            <TextView
+                android:id="@+id/tvResultMeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="准备就绪"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:textColor="#ABA9A0"
+                android:singleLine="true"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/btnUndo"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="撤销"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_ivory"
+                android:background="@color/btn_dark_surface"
+                android:alpha="0.4" />
+        </LinearLayout>
+
+        <!-- 图片画布区域 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_dark_round">
+
+            <com.airdix.crowdcounter.ui.PhotoCountView
+                android:id="@+id/photoCountView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvPhotoEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="拍一张照片或选图\n\n出结果后：点空白 +1 · 点圆点 -1\n双指可缩放查看后排"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="#ABA9A0" />
+
+            <ProgressBar
+                android:id="@+id/photoProgress"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/accent_lime"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvTapHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="点空白 +1 · 点圆点 -1 · 双指缩放"
+            android:textSize="11.5sp"
+            android:textColor="@color/ink_muted"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="6dp"
+            android:visibility="invisible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnSaveAnnotated"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="存标注图"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian"
+                android:background="@drawable/bg_card_light"
+                android:layout_marginEnd="8dp"
+                android:alpha="0.45" />
+
+            <TextView
+                android:id="@+id/btnSaveCard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.25"
+                android:gravity="center"
+                android:text="存 3:4 账单卡"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/accent_lime"
+                android:background="@drawable/bg_dark_round"
+                android:alpha="0.45" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ========== 实时摄像头模式 ========== -->
+    <LinearLayout
+        android:id="@+id/livePanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/btnFlipCamera"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="切换前后摄"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian"
+                android:background="@drawable/bg_card_light"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/btnFreeze"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.3"
+                android:gravity="center"
+                android:text="定格精修"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink_obsidian"
+                android:background="@drawable/bg_lime_round" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_dark_round"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvLiveCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:textColor="@color/accent_lime" />
+
+            <TextView
+                android:id="@+id/tvLiveUnit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 人"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_ivory"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/tvLiveMeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:text="峰值 0 · 0.0 FPS"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:textColor="#ABA9A0" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_dark_round">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/previewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.airdix.crowdcounter.ui.LiveOverlayView
+                android:id="@+id/liveOverlayView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="纯本地实时推理 · 点「定格精修」转入手动微调与导出"
+            android:textSize="11.5sp"
+            android:textColor="@color/ink_muted"
+            android:layout_marginTop="6dp" />
+    </LinearLayout>
+</LinearLayout>
